@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodolfo Díaz - Portfolio Profesional</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .slide-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .slide-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .slide-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .slide-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .scale-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .timeline-line {
+      position: absolute;
+      left: 24px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #6B8E6B, #D4A574);
+    }
+    
+    @media (min-width: 768px) {
+      .timeline-line {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, #6B8E6B 0%, #8BA888 100%);
+      transition: width 1.5s ease-out;
+    }
+    
+    .hero-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(107, 142, 107, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(139, 168, 136, 0.05) 0%, transparent 70%);
+    }
+    
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #6B8E6B 0%, #5A7A5A 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5A7A5A 0%, #4A6A4A 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(107, 142, 107, 0.3);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #6B8E6B;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .passion-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F9F6F2 100%);
+    }
+    
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .pulse-soft {
+      animation: pulseSoft 3s ease-in-out infinite;
+    }
+    
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto" style="background-color: #FAF8F5;"><!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16"><a href="#hero" class="font-semibold text-lg" style="color: #4A5D4A;" id="nav-name">RD</a>
+     <div class="hidden md:flex space-x-8"><a href="#about" class="nav-link text-gray-600 hover:text-gray-900 text-sm font-medium">Sobre mí</a> <a href="#experience" class="nav-link text-gray-600 hover:text-gray-900 text-sm font-medium">Experiencia</a> <a href="#education" class="nav-link text-gray-600 hover:text-gray-900 text-sm font-medium">Formación</a> <a href="#passions" class="nav-link text-gray-600 hover:text-gray-900 text-sm font-medium">Pasiones</a> <a href="#skills" class="nav-link text-gray-600 hover:text-gray-900 text-sm font-medium">Habilidades</a> <a href="#contact" class="nav-link text-gray-600 hover:text-gray-900 text-sm font-medium">Contacto</a>
+     </div><button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+      <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+    <div class="px-4 py-3 space-y-2"><a href="#about" class="block py-2 text-gray-600 hover:text-gray-900">Sobre mí</a> <a href="#experience" class="block py-2 text-gray-600 hover:text-gray-900">Experiencia</a> <a href="#education" class="block py-2 text-gray-600 hover:text-gray-900">Formación</a> <a href="#passions" class="block py-2 text-gray-600 hover:text-gray-900">Pasiones</a> <a href="#skills" class="block py-2 text-gray-600 hover:text-gray-900">Habilidades</a> <a href="#contact" class="block py-2 text-gray-600 hover:text-gray-900">Contacto</a>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center hero-pattern relative overflow-hidden"><!-- Decorative Elements -->
+   <div class="absolute top-20 right-10 w-72 h-72 rounded-full opacity-20 floating" style="background: radial-gradient(circle, #6B8E6B 0%, transparent 70%);"></div>
+   <div class="absolute bottom-20 left-10 w-48 h-48 rounded-full opacity-15" style="background: radial-gradient(circle, #D4A574 0%, transparent 70%);"></div>
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 pt-32">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+     <div class="fade-in">
+      <div class="inline-flex items-center px-4 py-2 rounded-full mb-6" style="background-color: rgba(107, 142, 107, 0.1);"><span class="w-2 h-2 rounded-full mr-2 pulse-soft" style="background-color: #6B8E6B;"></span> <span class="text-sm font-medium" style="color: #6B8E6B;">Disponible para nuevas oportunidades</span>
+      </div>
+      <h1 id="hero-name" class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4" style="color: #2D3B2D;">Rodolfo Díaz</h1>
+      <h2 id="hero-title" class="text-xl sm:text-2xl font-medium mb-4" style="color: #6B8E6B;">Recepcionista &amp; Housekeeper de Hostel</h2>
+      <p id="hero-subtitle" class="text-lg text-gray-600 mb-8 leading-relaxed">Profesional de hospitalidad con experiencia en atención al cliente y mantenimiento. Comprometido con crear experiencias memorables para los huéspedes.</p>
+      <div class="flex flex-wrap gap-4"><a href="#experience" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-flex items-center"> Ver experiencia 
+        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg></a> <a href="#contact" class="px-8 py-3 rounded-full font-medium border-2 inline-flex items-center hover:bg-gray-50 transition-colors" style="border-color: #6B8E6B; color: #6B8E6B;"> Contactar </a>
+      </div>
+     </div>
+     <div class="slide-right flex justify-center">
+      <div class="relative"><!-- Main Image Container -->
+       <div class="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden shadow-2xl" style="background: linear-gradient(145deg, #6B8E6B 0%, #8BA888 50%, #D4A574 100%);">
+        <svg class="w-full h-full" viewbox="0 0 400 400" fill="none"><!-- Background pattern --> <rect width="400" height="400" fill="url(#heroGrad)" /> <!-- Hostel/Nature themed illustration --> <ellipse cx="200" cy="380" rx="150" ry="30" fill="#5A7A5A" opacity="0.3" /> <!-- Building --> <rect x="120" y="150" width="160" height="180" rx="8" fill="#FAF8F5" /> <rect x="130" y="160" width="40" height="50" rx="4" fill="#8BA888" /> <rect x="180" y="160" width="40" height="50" rx="4" fill="#8BA888" /> <rect x="230" y="160" width="40" height="50" rx="4" fill="#8BA888" /> <rect x="130" y="220" width="40" height="50" rx="4" fill="#D4A574" opacity="0.7" /> <rect x="180" y="220" width="40" height="50" rx="4" fill="#D4A574" opacity="0.7" /> <rect x="230" y="220" width="40" height="50" rx="4" fill="#D4A574" opacity="0.7" /> <!-- Door --> <rect x="175" y="280" width="50" height="50" rx="4" fill="#6B8E6B" /> <circle cx="215" cy="305" r="4" fill="#D4A574" /> <!-- Roof --> <path d="M100 155 L200 80 L300 155" stroke="#5A7A5A" stroke-width="8" fill="none" stroke-linecap="round" /> <!-- Trees --> <ellipse cx="70" cy="280" rx="35" ry="50" fill="#6B8E6B" /> <rect x="65" y="280" width="10" height="50" fill="#8B7355" /> <ellipse cx="330" cy="290" rx="30" ry="45" fill="#8BA888" /> <rect x="325" y="290" width="10" height="45" fill="#8B7355" /> <!-- Sun --> <circle cx="320" cy="80" r="30" fill="#D4A574" opacity="0.8" /> <!-- Birds --> <path d="M50 100 Q60 90 70 100" stroke="#5A7A5A" stroke-width="2" fill="none" /> <path d="M80 110 Q90 100 100 110" stroke="#5A7A5A" stroke-width="2" fill="none" /> <!-- Person silhouette --> <circle cx="200" cy="350" r="15" fill="#4A5D4A" /> <path d="M185 365 L200 400 L215 365" fill="#4A5D4A" /> <defs>
+          <lineargradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:0.3" />
+           <stop offset="100%" style="stop-color:#98D8AA;stop-opacity:0.3" />
+          </lineargradient>
+         </defs>
+        </svg>
+       </div><!-- Floating badges -->
+       <div class="absolute -top-4 -right-4 bg-white rounded-2xl shadow-lg p-4 card-hover">
+        <div class="flex items-center space-x-2"><span class="text-2xl">🏨</span> <span class="font-semibold text-gray-700">+3 Hostels</span>
+        </div>
+       </div>
+       <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-lg p-4 card-hover">
+        <div class="flex items-center space-x-2"><span class="text-2xl">🌿</span> <span class="font-semibold text-gray-700">Jardinero</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Scroll indicator -->
+   <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2"><a href="#about" class="flex flex-col items-center text-gray-400 hover:text-gray-600 transition-colors"> <span class="text-sm mb-2">Scroll</span>
+     <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+     </svg></a>
+   </div>
+  </section><!-- About Section -->
+  <section id="about" class="py-20 lg:py-32" style="background-color: #FFFFFF;">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+     <div class="slide-left order-2 md:order-1">
+      <div class="relative">
+       <div class="w-full aspect-square max-w-md mx-auto rounded-3xl overflow-hidden shadow-xl" style="background: linear-gradient(145deg, #F5F0EB 0%, #E8E2DB 100%);">
+        <svg class="w-full h-full" viewbox="0 0 400 400" fill="none"><!-- Background --> <rect width="400" height="400" fill="url(#aboutGrad)" /> <!-- Decorative circles --> <circle cx="320" cy="80" r="60" fill="#6B8E6B" opacity="0.1" /> <circle cx="80" cy="320" r="80" fill="#D4A574" opacity="0.1" /> <!-- Person illustration --> <circle cx="200" cy="140" r="50" fill="#D4A574" /> <ellipse cx="200" cy="280" rx="70" ry="100" fill="#6B8E6B" /> <!-- Face details --> <circle cx="185" cy="135" r="5" fill="#4A5D4A" /> <circle cx="215" cy="135" r="5" fill="#4A5D4A" /> <path d="M190 155 Q200 165 210 155" stroke="#4A5D4A" stroke-width="3" fill="none" stroke-linecap="round" /> <!-- Arms --> <path d="M130 250 Q100 280 120 320" stroke="#D4A574" stroke-width="20" fill="none" stroke-linecap="round" /> <path d="M270 250 Q300 280 280 320" stroke="#D4A574" stroke-width="20" fill="none" stroke-linecap="round" /> <!-- Objects in hands --> <rect x="100" y="300" width="40" height="50" rx="5" fill="#8BA888" /> <circle cx="290" cy="330" r="20" fill="#D4A574" opacity="0.7" /> <!-- Plant pot --> <rect x="105" y="340" width="30" height="15" fill="#8B7355" /> <ellipse cx="120" cy="310" rx="15" ry="20" fill="#6B8E6B" /> <defs>
+          <lineargradient id="aboutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#FAF8F5" />
+           <stop offset="100%" style="stop-color:#F0EBE5" />
+          </lineargradient>
+         </defs>
+        </svg>
+       </div><!-- Stats cards -->
+       <div class="absolute top-4 -left-4 bg-white rounded-xl shadow-lg p-3 card-hover">
+        <p class="text-2xl font-bold" style="color: #6B8E6B;">3+</p>
+        <p class="text-xs text-gray-500">Años experiencia</p>
+       </div>
+       <div class="absolute bottom-4 -right-4 bg-white rounded-xl shadow-lg p-3 card-hover">
+        <p class="text-2xl font-bold" style="color: #D4A574;">2</p>
+        <p class="text-xs text-gray-500">Certificaciones</p>
+       </div>
+      </div>
+     </div>
+     <div class="fade-in order-1 md:order-2"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Conóceme</span>
+      <h2 id="about-title" class="text-3xl sm:text-4xl font-bold mb-6" style="color: #2D3B2D;">Sobre mí</h2>
+      <div class="space-y-4 text-gray-600 leading-relaxed">
+       <p>Soy profesional en el sector hostelero con experiencia como <strong style="color: #4A5D4A;">recepcionista y housekeeper</strong> en tres hostels diferentes. Me destaco por mi responsabilidad, trato cercano con los huéspedes y capacidad de organización.</p>
+       <p>Actualmente trabajo como <strong style="color: #6B8E6B;">jardinero</strong>, lo que refuerza mi disciplina, constancia y cuidado por los detalles. Esta experiencia me ha enseñado el valor de la paciencia y la atención meticulosa.</p>
+       <p>Tengo estudios finalizados en <strong style="color: #4A5D4A;">jardinería y electricidad</strong>, lo que me permite aportar soluciones prácticas y técnicas dentro de cualquier entorno de trabajo.</p>
+       <div class="flex items-center pt-4 px-4 py-3 rounded-xl" style="background-color: rgba(212, 165, 116, 0.1);"><span class="text-2xl mr-3">📍</span>
+        <p class="text-gray-700"><strong>Vivo en Las Palmas</strong>, por lo que no necesito alojamiento en el hostel.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Experience Section -->
+  <section id="experience" class="py-20 lg:py-32" style="background-color: #FAF8F5;">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Trayectoria</span>
+     <h2 class="text-3xl sm:text-4xl font-bold" style="color: #2D3B2D;">Experiencia Profesional</h2>
+    </div>
+    <div class="relative"><!-- Timeline -->
+     <div class="hidden md:block timeline-line"></div><!-- Experience Items -->
+     <div class="space-y-12"><!-- Experience 1 -->
+      <div class="relative flex flex-col md:flex-row items-center fade-in">
+       <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+        <div class="bg-white rounded-2xl p-6 shadow-lg card-hover inline-block text-left">
+         <div class="flex items-center mb-4 md:justify-end"><span class="text-3xl mr-3 md:order-2 md:ml-3 md:mr-0">🏨</span>
+          <h3 class="text-xl font-bold" style="color: #2D3B2D;">Hostel Los Amigos</h3>
+         </div>
+         <p class="font-medium mb-2" style="color: #6B8E6B;">Recepcionista &amp; Housekeeper</p>
+         <p class="text-sm text-gray-500 mb-4">📍 Madrid</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Atención al cliente</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(212, 165, 116, 0.2); color: #8B7355;">Gestión de reservas</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Limpieza</span>
+         </div>
+        </div>
+       </div>
+       <div class="hidden md:flex w-12 h-12 rounded-full items-center justify-center z-10 shadow-lg" style="background: linear-gradient(135deg, #6B8E6B 0%, #5A7A5A 100%);"><span class="text-white font-bold">1</span>
+       </div>
+       <div class="md:w-1/2 md:pl-12"></div>
+      </div><!-- Experience 2 -->
+      <div class="relative flex flex-col md:flex-row items-center slide-right">
+       <div class="md:w-1/2 md:pr-12"></div>
+       <div class="hidden md:flex w-12 h-12 rounded-full items-center justify-center z-10 shadow-lg" style="background: linear-gradient(135deg, #D4A574 0%, #C49464 100%);"><span class="text-white font-bold">2</span>
+       </div>
+       <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+        <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+         <div class="flex items-center mb-4"><span class="text-3xl mr-3">🌊</span>
+          <h3 class="text-xl font-bold" style="color: #2D3B2D;">Youth Hostel</h3>
+         </div>
+         <p class="font-medium mb-2" style="color: #6B8E6B;">Recepcionista &amp; Housekeeper</p>
+         <p class="text-sm text-gray-500 mb-4">📍 Tarifa</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Trabajo en equipo</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(212, 165, 116, 0.2); color: #8B7355;">Resolución de incidencias</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Mantenimiento</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Experience 3 -->
+      <div class="relative flex flex-col md:flex-row items-center fade-in">
+       <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+        <div class="bg-white rounded-2xl p-6 shadow-lg card-hover inline-block text-left">
+         <div class="flex items-center mb-4 md:justify-end"><span class="text-3xl mr-3 md:order-2 md:ml-3 md:mr-0">🎒</span>
+          <h3 class="text-xl font-bold" style="color: #2D3B2D;">Hostel 3</h3>
+         </div>
+         <p class="font-medium mb-2" style="color: #6B8E6B;">Recepcionista &amp; Housekeeper</p>
+         <p class="text-sm text-gray-500 mb-4">📍 España</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Organización</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(212, 165, 116, 0.2); color: #8B7355;">Atención al cliente</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Comunicación</span>
+         </div>
+        </div>
+       </div>
+       <div class="hidden md:flex w-12 h-12 rounded-full items-center justify-center z-10 shadow-lg" style="background: linear-gradient(135deg, #6B8E6B 0%, #5A7A5A 100%);"><span class="text-white font-bold">3</span>
+       </div>
+       <div class="md:w-1/2 md:pl-12"></div>
+      </div><!-- Experience 4 - Current -->
+      <div class="relative flex flex-col md:flex-row items-center slide-right">
+       <div class="md:w-1/2 md:pr-12"></div>
+       <div class="hidden md:flex w-12 h-12 rounded-full items-center justify-center z-10 shadow-lg" style="background: linear-gradient(135deg, #8BA888 0%, #6B8E6B 100%);"><span class="text-white font-bold">4</span>
+       </div>
+       <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+        <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-2" style="border-color: #6B8E6B;">
+         <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center"><span class="text-3xl mr-3">🌿</span>
+           <h3 class="text-xl font-bold" style="color: #2D3B2D;">Hostel La Cocotera</h3>
+          </div><span class="px-3 py-1 rounded-full text-xs font-medium text-white" style="background-color: #6B8E6B;">Actual</span>
+         </div>
+         <p class="font-medium mb-2" style="color: #6B8E6B;">Jardinero</p>
+         <p class="text-sm text-gray-500 mb-4">📍 Tarifa</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Disciplina</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(212, 165, 116, 0.2); color: #8B7355;">Constancia</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Detalle</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Education Section -->
+  <section id="education" class="py-20 lg:py-32" style="background-color: #FFFFFF;">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(212, 165, 116, 0.2); color: #8B7355;">Estudios</span>
+     <h2 class="text-3xl sm:text-4xl font-bold" style="color: #2D3B2D;">Formación</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto"><!-- Education 1 -->
+     <div class="scale-in">
+      <div class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 shadow-lg card-hover h-full">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #6B8E6B 0%, #8BA888 100%);"><span class="text-3xl">🌱</span>
+       </div>
+       <h3 class="text-xl font-bold mb-2" style="color: #2D3B2D;">Jardinería</h3>
+       <p class="text-sm font-medium mb-4" style="color: #6B8E6B;">Estudios Finalizados</p>
+       <p class="text-gray-600">Formación completa en técnicas de jardinería, mantenimiento de espacios verdes y cuidado de plantas.</p>
+       <div class="mt-6 flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="#6B8E6B" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg><span class="text-sm font-medium" style="color: #6B8E6B;">Certificado obtenido</span>
+       </div>
+      </div>
+     </div><!-- Education 2 -->
+     <div class="scale-in" style="animation-delay: 0.2s;">
+      <div class="bg-gradient-to-br from-amber-50 to-white rounded-2xl p-8 shadow-lg card-hover h-full">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #D4A574 0%, #E8C4A0 100%);"><span class="text-3xl">⚡</span>
+       </div>
+       <h3 class="text-xl font-bold mb-2" style="color: #2D3B2D;">Electricidad</h3>
+       <p class="text-sm font-medium mb-4" style="color: #D4A574;">Estudios Finalizados</p>
+       <p class="text-gray-600">Conocimientos técnicos en instalaciones eléctricas, mantenimiento y resolución de problemas eléctricos.</p>
+       <div class="mt-6 flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="#D4A574" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg><span class="text-sm font-medium" style="color: #D4A574;">Certificado obtenido</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Passions Section -->
+  <section id="passions" class="py-20 lg:py-32" style="background: linear-gradient(180deg, #FAF8F5 0%, #F0EBE5 100%);">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Más allá del trabajo</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mb-4" style="color: #2D3B2D;">Pasiones y Desarrollo Personal</h2>
+     <p class="text-gray-600 max-w-2xl mx-auto">Lo que me apasiona y me ayuda a crecer como persona</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Passion 1 - Writing -->
+     <div class="scale-in">
+      <div class="passion-card rounded-2xl p-8 shadow-lg card-hover h-full text-center">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(107, 142, 107, 0.1) 0%, rgba(107, 142, 107, 0.2) 100%);"><span class="text-4xl">✍️</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #2D3B2D;">Escritura Creativa</h3>
+       <p class="text-gray-600 mb-4">Actualmente escribiendo una novela. La escritura me permite explorar ideas y desarrollar mi creatividad.</p>
+       <div class="flex items-center justify-center"><span class="px-4 py-2 rounded-full text-sm font-medium" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;"> 📖 Novela en progreso </span>
+       </div>
+      </div>
+     </div><!-- Passion 2 - Tai Chi -->
+     <div class="scale-in" style="animation-delay: 0.1s;">
+      <div class="passion-card rounded-2xl p-8 shadow-lg card-hover h-full text-center">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(212, 165, 116, 0.1) 0%, rgba(212, 165, 116, 0.2) 100%);"><span class="text-4xl">🧘</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #2D3B2D;">Tai Chi</h3>
+       <p class="text-gray-600 mb-4">Practicando y aprendiendo Tai Chi. Esta disciplina me ayuda a mantener el equilibrio mental y físico.</p>
+       <div class="flex items-center justify-center"><span class="px-4 py-2 rounded-full text-sm font-medium" style="background-color: rgba(212, 165, 116, 0.2); color: #8B7355;"> ☯️ Práctica constante </span>
+       </div>
+      </div>
+     </div><!-- Passion 3 - Personal Development -->
+     <div class="scale-in sm:col-span-2 lg:col-span-1" style="animation-delay: 0.2s;">
+      <div class="passion-card rounded-2xl p-8 shadow-lg card-hover h-full text-center">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(139, 168, 136, 0.1) 0%, rgba(139, 168, 136, 0.2) 100%);"><span class="text-4xl">🌟</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #2D3B2D;">Desarrollo Personal</h3>
+       <p class="text-gray-600 mb-4">Interés por el crecimiento personal y la autodisciplina. Creo en la mejora continua.</p>
+       <div class="flex items-center justify-center"><span class="px-4 py-2 rounded-full text-sm font-medium" style="background-color: rgba(139, 168, 136, 0.1); color: #6B8E6B;"> 📚 Aprendizaje continuo </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Skills Section -->
+  <section id="skills" class="py-20 lg:py-32" style="background-color: #FFFFFF;">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(212, 165, 116, 0.2); color: #8B7355;">Competencias</span>
+     <h2 class="text-3xl sm:text-4xl font-bold" style="color: #2D3B2D;">Habilidades</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"><!-- Skill Cards -->
+     <div class="fade-in">
+      <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: rgba(107, 142, 107, 0.1);"><span class="text-2xl">💬</span>
+        </div>
+        <h3 class="font-semibold" style="color: #2D3B2D;">Atención al cliente</h3>
+       </div>
+       <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: #E8E2DB;">
+        <div class="skill-bar h-full rounded-full" style="width: 95%;"></div>
+       </div>
+      </div>
+     </div>
+     <div class="fade-in" style="animation-delay: 0.1s;">
+      <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: rgba(212, 165, 116, 0.1);"><span class="text-2xl">📋</span>
+        </div>
+        <h3 class="font-semibold" style="color: #2D3B2D;">Organización</h3>
+       </div>
+       <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: #E8E2DB;">
+        <div class="skill-bar h-full rounded-full" style="width: 90%;"></div>
+       </div>
+      </div>
+     </div>
+     <div class="fade-in" style="animation-delay: 0.2s;">
+      <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: rgba(107, 142, 107, 0.1);"><span class="text-2xl">👥</span>
+        </div>
+        <h3 class="font-semibold" style="color: #2D3B2D;">Trabajo en equipo</h3>
+       </div>
+       <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: #E8E2DB;">
+        <div class="skill-bar h-full rounded-full" style="width: 92%;"></div>
+       </div>
+      </div>
+     </div>
+     <div class="fade-in" style="animation-delay: 0.3s;">
+      <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: rgba(212, 165, 116, 0.1);"><span class="text-2xl">🔧</span>
+        </div>
+        <h3 class="font-semibold" style="color: #2D3B2D;">Mantenimiento básico</h3>
+       </div>
+       <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: #E8E2DB;">
+        <div class="skill-bar h-full rounded-full" style="width: 85%;"></div>
+       </div>
+      </div>
+     </div>
+     <div class="fade-in" style="animation-delay: 0.4s;">
+      <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: rgba(107, 142, 107, 0.1);"><span class="text-2xl">💡</span>
+        </div>
+        <h3 class="font-semibold" style="color: #2D3B2D;">Resolución de problemas</h3>
+       </div>
+       <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: #E8E2DB;">
+        <div class="skill-bar h-full rounded-full" style="width: 88%;"></div>
+       </div>
+      </div>
+     </div>
+     <div class="fade-in" style="animation-delay: 0.5s;">
+      <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: rgba(212, 165, 116, 0.1);"><span class="text-2xl">🗣️</span>
+        </div>
+        <h3 class="font-semibold" style="color: #2D3B2D;">Comunicación</h3>
+       </div>
+       <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: #E8E2DB;">
+        <div class="skill-bar h-full rounded-full" style="width: 93%;"></div>
+       </div>
+      </div>
+     </div>
+     <div class="fade-in sm:col-span-2 lg:col-span-3" style="animation-delay: 0.6s;">
+      <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100 max-w-md mx-auto">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: rgba(107, 142, 107, 0.1);"><span class="text-2xl">✅</span>
+        </div>
+        <h3 class="font-semibold" style="color: #2D3B2D;">Responsabilidad</h3>
+       </div>
+       <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: #E8E2DB;">
+        <div class="skill-bar h-full rounded-full" style="width: 98%;"></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-20 lg:py-32" style="background: linear-gradient(180deg, #FAF8F5 0%, #FFFFFF 100%);">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(107, 142, 107, 0.1); color: #6B8E6B;">Hablemos</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mb-4" style="color: #2D3B2D;">Contacto</h2>
+     <p class="text-gray-600 max-w-2xl mx-auto">¿Tienes una oportunidad o simplemente quieres conectar? Estaré encantado de escucharte.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto"><!-- Contact Form -->
+     <div class="slide-left">
+      <div class="bg-white rounded-2xl p-8 shadow-lg">
+       <form id="contact-form" class="space-y-6">
+        <div><label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 transition-all" style="focus:ring-color: #6B8E6B; focus:border-color: #6B8E6B;" placeholder="Tu nombre">
+        </div>
+        <div><label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 transition-all" placeholder="tu@email.com">
+        </div>
+        <div><label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label> <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 transition-all resize-none" placeholder="Escribe tu mensaje..."></textarea>
+        </div><button type="submit" class="w-full btn-primary text-white py-4 rounded-xl font-semibold text-lg flex items-center justify-center"> <span>Enviar mensaje</span>
+         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+         </svg></button>
+       </form>
+       <div id="form-success" class="hidden mt-6 p-4 rounded-xl text-center" style="background-color: rgba(107, 142, 107, 0.1);"><span class="text-2xl mb-2 block">✅</span>
+        <p class="font-medium" style="color: #6B8E6B;">¡Mensaje enviado correctamente!</p>
+        <p class="text-sm text-gray-600 mt-1">Te responderé lo antes posible.</p>
+       </div>
+      </div>
+     </div><!-- Contact Info -->
+     <div class="slide-right space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+       <div class="flex items-center">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mr-4" style="background: linear-gradient(135deg, #6B8E6B 0%, #8BA888 100%);"><span class="text-2xl">📱</span>
+        </div>
+        <div>
+         <p class="text-sm text-gray-500 mb-1">Teléfono</p>
+         <p id="contact-phone" class="text-lg font-semibold" style="color: #2D3B2D;">(Disponible bajo petición)</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+       <div class="flex items-center">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mr-4" style="background: linear-gradient(135deg, #D4A574 0%, #E8C4A0 100%);"><span class="text-2xl">📍</span>
+        </div>
+        <div>
+         <p class="text-sm text-gray-500 mb-1">Ubicación</p>
+         <p id="contact-location" class="text-lg font-semibold" style="color: #2D3B2D;">Las Palmas</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+       <div class="flex items-center">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mr-4" style="background: linear-gradient(135deg, #8BA888 0%, #6B8E6B 100%);"><span class="text-2xl">🏠</span>
+        </div>
+        <div>
+         <p class="text-sm text-gray-500 mb-1">Alojamiento</p>
+         <p class="text-lg font-semibold" style="color: #2D3B2D;">No necesito alojamiento</p>
+        </div>
+       </div>
+      </div><!-- Availability Card -->
+      <div class="rounded-2xl p-6 shadow-lg" style="background: linear-gradient(135deg, rgba(107, 142, 107, 0.1) 0%, rgba(212, 165, 116, 0.1) 100%);">
+       <div class="flex items-start">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0" style="background-color: #6B8E6B;"><span class="text-xl">✨</span>
+        </div>
+        <div>
+         <h4 class="font-semibold mb-2" style="color: #2D3B2D;">Disponible para nuevos proyectos</h4>
+         <p class="text-sm text-gray-600">Busco oportunidades en el sector hostelero donde pueda aportar mi experiencia y dedicación.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="py-8" style="background-color: #2D3B2D;">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between items-center">
+     <div class="text-center md:text-left mb-4 md:mb-0">
+      <p class="text-white font-semibold">© RODOLFO DÍAZ – 2026</p>
+      <p class="text-gray-400 text-sm mt-1">Profesional de hospitalidad en Las Palmas</p>
+     </div>
+     <div class="flex space-x-4"><a href="#hero" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background-color: rgba(255,255,255,0.1);" onmouseover="this.style.backgroundColor='rgba(107, 142, 107, 0.5)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.1)'">
+       <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+       </svg></a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_name: 'Rodolfo Díaz',
+      hero_title: 'Recepcionista & Housekeeper de Hostel',
+      hero_subtitle: 'Profesional de hospitalidad con experiencia en atención al cliente y mantenimiento. Comprometido con crear experiencias memorables para los huéspedes.',
+      about_title: 'Sobre mí',
+      contact_phone: '(Disponible bajo petición)',
+      contact_location: 'Las Palmas',
+      background_color: '#FAF8F5',
+      primary_color: '#6B8E6B',
+      secondary_color: '#D4A574',
+      text_color: '#2D3B2D',
+      accent_color: '#8BA888',
+      font_family: 'Outfit',
+      font_size: 16
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update hero section
+          document.getElementById('hero-name').textContent = config.hero_name || defaultConfig.hero_name;
+          document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+          document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+          
+          // Update about section
+          document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+          
+          // Update contact section
+          document.getElementById('contact-phone').textContent = config.contact_phone || defaultConfig.contact_phone;
+          document.getElementById('contact-location').textContent = config.contact_location || defaultConfig.contact_location;
+          
+          // Update colors
+          const bgColor = config.background_color || defaultConfig.background_color;
+          const primaryColor = config.primary_color || defaultConfig.primary_color;
+          const textColor = config.text_color || defaultConfig.text_color;
+          
+          document.body.style.backgroundColor = bgColor;
+          
+          // Update font
+          const fontFamily = config.font_family || defaultConfig.font_family;
+          const baseFontStack = 'sans-serif';
+          document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+          
+          // Update font size
+          const baseSize = config.font_size || defaultConfig.font_size;
+          document.documentElement.style.fontSize = `${baseSize}px`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => { config.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_name', config.hero_name || defaultConfig.hero_name],
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['about_title', config.about_title || defaultConfig.about_title],
+          ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+          ['contact_location', config.contact_location || defaultConfig.contact_location]
+        ])
+      });
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in, .slide-left, .slide-right, .scale-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Form handling
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Show success message
+      contactForm.style.display = 'none';
+      formSuccess.classList.remove('hidden');
+      
+      // Reset after 5 seconds
+      setTimeout(() => {
+        contactForm.style.display = 'block';
+        formSuccess.classList.add('hidden');
+        contactForm.reset();
+      }, 5000);
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Navbar background on scroll
+    const nav = document.querySelector('nav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 100) {
+        nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+      } else {
+        nav.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.05)';
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Skill bars animation
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const skillBars = entry.target.querySelectorAll('.skill-bar');
+          skillBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+              bar.style.width = width;
+            }, 100);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection) {
+      skillObserver.observe(skillsSection);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ceaefc0d30dd8be',t:'MTc3MTIyMjc5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
